@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صورنا 📸</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- CSS داخلي -->
+<style>
+/* ============================= */
+/*           GLOBAL              */
+/* ============================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Cairo',sans-serif;
+    background: linear-gradient(135deg,#ff9ecf,#ff69b4,#ff1493);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    color:white;
+    overflow-x:hidden;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* ============================= */
+/*        PAGE LAYOUT            */
+/* ============================= */
+.page{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+    backdrop-filter: blur(10px);
+}
+
+/* ============================= */
+/*            HEADINGS           */
+/* ============================= */
+h2{
+    font-size:2.5rem;
+    margin-bottom:20px;
+    text-shadow:0 0 15px rgba(255,255,255,.4);
+    animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ============================= */
+/*            BUTTON             */
+/* ============================= */
+.btn{
+    padding:14px 40px;
+    border-radius:40px;
+    text-decoration:none;
+    background:white;
+    color:#ff1493;
+    font-weight:bold;
+    transition:.4s;
+    box-shadow:0 5px 20px rgba(0,0,0,.2);
+    margin-top:25px;
+}
+
+.btn:hover{
+    background:#ff1493;
+    color:white;
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+/* ============================= */
+/*           GALLERY             */
+/* ============================= */
+.gallery{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    margin-top:20px;
+}
+
+.gallery img{
+    max-width:300px;   /* الحد الأقصى للعرض */
+    width:100%;        /* تتقلص حسب حجم الحاوية */
+    height:auto;       /* يحافظ على نسبة العرض للارتفاع */
+    border-radius:25px;
+    transition:.4s;
+    box-shadow:0 15px 25px rgba(0,0,0,.25);
+}
+
+.gallery img:hover{
+    transform:scale(1.05) rotate(2deg);
+}
+
+/* ============================= */
+/*        FLOATING HEARTS        */
+/* ============================= */
+body::after{
+    content:"💗 💕 💖 💞 💘 💓";
+    position:fixed;
+    bottom:-50px;
+    left:0;
+    width:100%;
+    font-size:2rem;
+    animation: floatHearts 20s linear infinite;
+    opacity:.15;
+    pointer-events:none;
+}
+
+@keyframes floatHearts{
+    0%{transform:translateY(0)}
+    100%{transform:translateY(-120vh)}
+}
+
+/* ============================= */
+/*          RESPONSIVE           */
+/* ============================= */
+@media(max-width:1024px){
+    h2{font-size:2rem;}
+}
+
+@media(max-width:768px){
+    h2{font-size:1.6rem;}
+    .gallery img{max-width:90%;} /* الصور تتناسب مع الشاشة الصغيرة */
+}
+
+@media(max-width:480px){
+    .btn{
+        padding:12px 25px;
+        font-size:.9rem;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<section class="page">
+<h2>أجمل لحظاتنا 📸</h2>
+
+<div class="gallery">
+    <img src="images/photo1.jpeg" alt="صورتنا 1">
+    <img src="images/photo2.jpeg" alt="صورتنا 2">
+    <img src="images/photo3.jpeg" alt="صورتنا 3">
+    <img src="images/photo4.jpeg" alt="صورتنا 4">
+    <img src="images/photo5.jpeg" alt="صورتنا 5">
+</div>
+
+<a href="secret.html" class="btn">مفاجأة 🤫</a>
+
+</section>
+
+</body>
+</html>
